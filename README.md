@@ -51,5 +51,5 @@ The `setup` skill creates `.tstack/` in your repo:
 | `PLAN.md` | The pieces of work, their tier, status and evidence, plus a "Later" list |
 | `DECISIONS.md` | Append-only log of decisions worth explaining later |
 | `STATUS.md` | The latest checkpoint and how to resume |
-| `GARDEN.md` | Weeds noticed and gardening visits |
-| `RULES.md` | Rule candidates, and rule changes waiting for your review |
+| `GARDEN.md` | Weeds noticed, changes waiting for your approval, and gardening visits |
+| `RULES.md` | Rule candidates, and rule changes waiting for your approval |

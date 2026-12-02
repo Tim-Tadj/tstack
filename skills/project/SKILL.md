@@ -59,7 +59,7 @@ If the approach itself is uncertain, spend a little up front: a quick prototype,
 - When something you learn changes the plan, change the plan. Do not keep building towards a design you now think is wrong.
 - When you correct an agent, or a review comment repeats, capture it with the `rules` skill. Fix it in the repo (a check, a type, a helper, a deleted bad example) rather than in a longer prompt.
 
-Proceed on anything reversible. Stop and ask for anything irreversible (deleting data, force-pushing shared branches, deploying, messaging people outside the session), unless the human has already said to go ahead.
+Proceed on anything reversible. Stop and ask for anything irreversible (deleting data, force-pushing shared branches, deploying, messaging people outside the session), unless the human has already said to go ahead. Gardening and rule changes are prepared but wait for the human's approval, asked in batches at checkpoints rather than one by one.
 
 ## 5. Checkpoint
 
@@ -68,7 +68,7 @@ At natural milestones, before a long pause, or when the human asks, use the `che
 ## 6. Close
 
 - Check "done when" against the real thing, not a proxy.
-- Do a gardening pass on the areas you touched (the `garden` skill): leftover flags, half-migrated callers, stale docs, debug code.
+- Do a gardening pass on the areas you touched (the `garden` skill): leftover flags, half-migrated callers, stale docs, debug code. Ask for approval of these and any rule changes in the closing summary.
 - Promote or drop each decision rule with the `rules` skill.
 - Move unfinished "Later" items somewhere durable (issues, backlog) if they matter.
 - Write a final `STATUS.md` and a short summary for the human: what landed, how it was verified, what was deferred and why, and any decisions they should know about.

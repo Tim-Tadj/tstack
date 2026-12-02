@@ -1,13 +1,13 @@
 # Rules
 
 ## Candidates
-Noticed but not yet promoted. Status: watching | promote | promoted | dropped
+Noticed but not yet promoted. Status: watching | promote | waiting | promoted | dropped
 
 | Rule (one line) | Seen (what happened, where) | Strongest home | Status |
 |---|---|---|---|
 
-## Changed since last review
-Rules added, moved or removed since the human last looked. The human clears this list after reviewing.
+## Waiting for approval
+Prepared and checked, not yet landed.
 
-| Change | Where | Enforced by |
-|---|---|---|
+| Change | Where | Fixes | Checked by | Branch / commit |
+|---|---|---|---|---|

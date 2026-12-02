@@ -39,9 +39,9 @@ In the same change, fix the existing occurrences and remove any written rule the
 - No history or dates; version control has them.
 - `AGENTS.md` is the source. Files other harnesses read point to it or import it instead of copying it.
 
-## Landing changes
+## Approval
 
-Apply rule changes directly, in their own commit, and list each one under "Changed since last review" in `.tstack/RULES.md` with where it went. The human reviews that list and clears it.
+Rule changes wait for the human. Prepare each one in its own commit on a branch, with existing occurrences fixed and the checks passing, and add it to "Waiting for approval" in `.tstack/RULES.md`. The lead asks for approval (see the `checkpoint` skill). Land what is approved, mark what is rejected as dropped so it is not proposed again, and leave anything unanswered waiting.
 
 ## Prune
 
@@ -59,4 +59,4 @@ Rules that hold across repos live in a shared standards pack: a repo of skills, 
 
 - Promote a repo rule to the pack when it holds in a second repo or a human calls it a team standard, then remove the local copy.
 - When a local rule contradicts the pack, either fix the pack, or keep the local rule and mark it as an exception for this repo.
-- The pack keeps its own `RULES.md`, and changes land the same way: applied, then listed for review.
+- The pack keeps its own `RULES.md`, and its changes wait for approval the same way.

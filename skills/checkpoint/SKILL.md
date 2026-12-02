@@ -13,6 +13,7 @@ Two uses: telling the human where things are, and making sure the work survives 
 2. Write `.tstack/STATUS.md` (template in the `project` skill): where we are against "done when", what changed since the last checkpoint, what is next, anything that needs the human, risks, and exactly how to resume. Overwrite it; history lives in git and `DECISIONS.md`.
 3. Make sure anything in flight is recoverable: work committed and pushed to its branch, each running agent's branch and purpose noted under "To resume".
 4. Give the human a short update: one line on progress, then only what needs them, each with options and your default. If nothing needs them, say so.
+5. If gardening or rule changes are waiting for approval (`GARDEN.md`, `RULES.md`), ask for them in the same update as one batch: for each, what changes, what it fixes, how it was checked. Let the human approve or reject each, or all at once. Then land the approved ones.
 
 ## Resuming
 
