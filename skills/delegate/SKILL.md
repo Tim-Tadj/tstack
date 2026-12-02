@@ -1,31 +1,39 @@
 ---
 name: delegate
-description: Hand work to other agents on the right-sized model - small models for well-defined bulk work, larger ones for judgement, the largest only when stuck. Covers choosing a tier and model, writing the hand-off, answering worker questions, and when to escalate. Use when splitting work across agents, choosing a model for a piece of work, or delegated work comes back stuck.
+description: Hand work to other agents on the right-sized model - small models for well-defined bulk work, larger ones for judgement and the hardest problems. Covers choosing a model size and a role, writing the hand-off, answering worker questions, and when to escalate. Use when splitting work across agents, choosing a model for a piece of work, or delegated work comes back stuck.
 ---
 
 # Delegate
 
 Put the volume on smaller models and the decisions on larger ones. Make the design calls before work reaches a small model, so it executes rather than guesses.
 
-## Tiers
+## Size and role
 
-The tier belongs to the piece of work, not to the skill or the project.
+Two separate choices for each piece: how big a model it needs, and what role the agent plays. Any role can run on any size.
 
-| Tier | Suits | Role card |
-|---|---|---|
-| S | Clear, mechanical work with an obvious way to check it: searching and gathering, applying a specified change across files, running tests and summarising | `roles/s.md` |
-| M | Building against a design that is already decided, writing tests, focused reviews, quick prototypes to settle a question | `roles/m.md` |
-| L | Framing, planning, designing interfaces, writing hand-offs, answering workers' questions, judging results. The session the user starts is the lead (the `lead` skill); `roles/l.md` is for leading one track under it | `roles/l.md` |
-| XL | When L is stuck, keeps failing on the same assumption, or faces a hard-to-reverse design call. Returns a decision or a sketch, not bulk code | `roles/xl.md` |
+**Size** (tier) follows how hard the piece is:
 
-Give each worker its tier's role card along with the hand-off. A lead can start other leads; see the `lead` skill.
-
-Picking a tier is a question of how much deciding the piece still needs:
+| Tier | Suits |
+|---|---|
+| S | Clear, mechanical work with an obvious way to check it: searching and gathering, applying a specified change across files, running tests and summarising |
+| M | Building against a decided design, writing tests, focused reviews, quick prototypes |
+| L | Complex work needing real judgement: hard implementation, design, leading |
+| XL | The hardest problems, work L could not do, and hard-to-reverse calls |
 
 - Nothing left to decide and an obvious check: **S**.
-- Decisions are local and covered by the project's decision rules: **M**.
-- Open decisions that affect other pieces, cross-cutting risk, or no precedent in the repo: **L**. Make those decisions and split it, so the pieces drop to M or S. A part that will not split goes to an L worker of its own.
+- Decisions are local and covered by the decision rules: **M**.
+- Open decisions that affect other pieces, cross-cutting risk, or no precedent in the repo: make those decisions and split it so the pieces drop a size. What will not split goes to a worker on a larger model.
 - Only work that is really quick stays with the lead.
+
+**Role** says what the agent does. Give it the role card with the hand-off:
+
+| Role | Does | Card |
+|---|---|---|
+| Worker | One piece of work | `roles/worker.md` |
+| Lead | Coordinates a track of work for the lead who started it | `roles/lead.md` |
+| Consult | Answers one question or makes one call, then hands back | `roles/consult.md` |
+
+The session the user starts is the top lead (the `lead` skill).
 
 ## Models
 
@@ -37,6 +45,7 @@ A worker cannot see this conversation. Give it what a capable stranger would nee
 
 - **Goal.** One sentence.
 - **Where.** Files or areas it may change, and anything it must not touch.
+- **Decide.** What is already decided, and what the agent may decide itself.
 - **Read.** The files to read first: `AGENTS.md`, the design or interfaces to build against, an example to copy, and anything from earlier pieces it depends on. Quote the decision rules that apply.
 - **Done.** How to tell it worked, the verification level (light, standard or thorough), and the command or steps to show it.
 - **Branch.** Where to commit. Workers never merge or push shared branches.
@@ -54,11 +63,11 @@ When a worker lists assumptions it made, read them. Each is either fine (make it
 Look at what happened before re-sending:
 
 - **The hand-off was unclear or wrong.** Fix it and re-send at the same tier.
-- **The worker is going in circles,** repeating similar fixes, or the failure is outside what it can see: move it up a tier with a short summary of what was tried, the error, and its best guess. Not the whole transcript.
-- **Two attempts failed for the same underlying reason,** at any tier: stop fixing symptoms and question the assumption they share. If you cannot see it, take it to XL.
+- **The worker is going in circles,** repeating similar fixes, or the failure is outside what it can see: move it to a larger model with a short summary of what was tried, the error, and its best guess. Not the whole transcript.
+- **Two attempts failed for the same underlying reason,** at any tier: stop fixing symptoms and question the assumption they share. If you cannot see it, consult a larger model.
 - **The design is wrong.** Redesign, then re-split. Do not ask workers to patch around it.
 
-Escalate when the next attempt at the current tier is unlikely to go differently.
+Escalate when the next attempt on the same model is unlikely to go differently.
 
 ## Running several at once
 

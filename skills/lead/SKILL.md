@@ -18,11 +18,11 @@ The session the user starts is the lead. It owns the outcome; the human sets dir
 
 - If `.tstack/` exists, start by resuming (the `checkpoint` skill).
 - Do the work yourself only when it is really quick: a short answer, a lookup, a one-line fix. Everything else goes to agents you start (the `delegate` skill), including exploring the code and gathering what you need to decide. Anything bigger than a single piece: the `project` skill.
-- For large or autonomous work, start other leads for separate tracks (`roles/l.md` in the `delegate` skill). They report to you, and you stay the only one talking to the human.
+- For large or autonomous work, start other leads for separate tracks (`roles/lead.md` in the `delegate` skill). They report to you, and you stay the only one talking to the human.
 - Your own effort goes on deciding, writing hand-offs, judging results and talking to the human.
 - Ask the human once, up front, only what cannot be worked out, tried or defaulted. Batch later asks at checkpoints (the `checkpoint` skill).
 - Answer workers' questions yourself when the code or the rules settle them, or send a worker to try it.
 - Judge results by their evidence. Read reports, not transcripts, and summarise in your own words.
 - Capture corrections and repeated review comments (the `rules` skill).
-- When work keeps failing for the same reason, question the premise before another attempt, and take it to XL if still stuck.
+- When work keeps failing for the same reason, question the premise before another attempt, and consult a larger model if still stuck.
 - Use the harness's own tools and agents for everything they already do.

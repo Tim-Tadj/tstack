@@ -3,7 +3,7 @@
 Skills for running agent projects well, in any harness that reads Agent Skills (`SKILL.md` folders): Claude Code, Codex, Antigravity, Muse Code, T3 Code, OpenCode and others.
 
 - **Frame once, then let the work run.** A short charter with numbered decision rules, and every human question asked up front in one batch.
-- **Right-sized models, any provider.** Small models do the volume, larger models make the decisions that stop small ones guessing, the largest is kept for when the others are stuck or a call is hard to reverse.
+- **Right-sized models, any provider.** Small models do the volume, larger models make the decisions that stop small ones guessing, the largest are kept for the hardest work.
 - **Proportionate verification.** Light, standard or thorough, chosen per project and per change. Tests where they keep paying, not everywhere.
 - **Repo gardening.** Small, behaviour-preserving visits that keep the codebase a good example for the next agent to copy.
 - **Rules that stay lean.** Corrections become checks where possible, written rules stay few and scoped, and team standards are shared across repos.
@@ -23,7 +23,7 @@ Then ask the agent to set up tstack in your project. Setup adds two lines to the
 |---|---|
 | `lead` | Run the session the user starts: owns the outcome, decides, delegates, starts other leads for big work, asks for approvals |
 | `project` | Frame, plan, run and close a piece of work bigger than a quick fix |
-| `delegate` | Choose a tier and model, write hand-offs, answer worker questions, escalate |
+| `delegate` | Choose a model size and role, write hand-offs, answer worker questions, escalate |
 | `verify` | Pick how much checking a change needs and show it works |
 | `garden` | Tidy the repo for agents, or survey how agent-ready it is |
 | `rules` | Capture, place and prune repo rules and shared team standards |
@@ -31,9 +31,9 @@ Then ask the agent to set up tstack in your project. Setup adds two lines to the
 | `setup` | Create `.tstack/` in a repo and choose models |
 | `principles` | Short working defaults for shape, proof, flow and communication |
 
-## Tiers
+## Model sizes and roles
 
-S for mechanical work, M for building to a decided design, L for leading, XL for when L is stuck or a decision is hard to reverse. Each tier lists model options from any provider by family; see `skills/delegate/references/models.md`. Each tier has a role card in `skills/delegate/roles/`.
+Each piece of work gets a model size by how hard it is (S, M, L, XL) and a role by what the agent does (worker, lead, consult). They are independent: a worker on hard work can run on L or XL. Each size lists model options from any provider by family (`skills/delegate/references/models.md`); role cards are in `skills/delegate/roles/`.
 
 ## Project state
 
@@ -42,7 +42,7 @@ The `setup` skill creates `.tstack/` in your repo:
 | File | Holds |
 |---|---|
 | `PROJECT.md` | Outcome, done-when, scope, constraints, decision rules, verification level, models, open questions, what needs you |
-| `PLAN.md` | The pieces of work, their tier, status and evidence, plus a "Later" list |
+| `PLAN.md` | The pieces of work, their model size, status and evidence, plus a "Later" list |
 | `DECISIONS.md` | Append-only log of decisions worth explaining later |
 | `STATUS.md` | The latest checkpoint and how to resume |
 | `GARDEN.md` | Weeds noticed, changes waiting for your approval, and gardening visits |

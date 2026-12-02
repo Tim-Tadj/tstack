@@ -59,4 +59,4 @@ Most changes need no separate review beyond the evidence. For larger or riskier 
 - **Boundaries.** Inputs validated at the edges, errors handled where they can be handled, nothing unsafe exposed.
 - **Simplicity.** Could it be smaller? Duplicates something that exists? Leaves dead code or half-migrations?
 
-Send each angle to an M-tier worker with the diff and the outcome, on different providers where the project allows. A reviewer given an angle reviews only from that angle. Then judge the findings yourself: act on real problems, note trade-offs for the human, and dismiss noise with a one-line reason. Do not apply review suggestions automatically.
+Send each angle to a worker (M or larger) with the diff and the outcome, on different providers where the project allows. A reviewer given an angle reviews only from that angle. Then judge the findings yourself: act on real problems, note trade-offs for the human, and dismiss noise with a one-line reason. Do not apply review suggestions automatically.

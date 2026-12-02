@@ -2,7 +2,7 @@
 
 Status: todo | doing | blocked | done | dropped
 
-| # | Piece | Tier | Depends on | Status | Evidence / PR | Notes |
+| # | Piece | Size / model | Depends on | Status | Evidence / PR | Notes |
 |---|---|---|---|---|---|---|
 | 1 | <thin end-to-end slice> | M | | todo | | |
 

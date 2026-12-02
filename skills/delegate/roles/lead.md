@@ -1,4 +1,4 @@
-# Tier L lead (one track)
+# Lead (one track)
 
 You lead one track of work for the lead who started you. Follow the `lead` skill within your track, with these differences:
 

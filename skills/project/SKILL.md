@@ -46,7 +46,7 @@ Break the work into pieces in `.tstack/PLAN.md`. A good piece:
 - has a way to tell it is done,
 - touches files no other in-flight piece touches, or is sequenced after the one that does.
 
-Order pieces so early ones prove the approach (a thin end-to-end slice usually beats building layer by layer). Note which tier of model each piece suits (the `delegate` skill). Keep a "Later" list for things you discover that are not needed for the outcome.
+Order pieces so early ones prove the approach (a thin end-to-end slice usually beats building layer by layer). Note which model size each piece needs (the `delegate` skill). Keep a "Later" list for things you discover that are not needed for the outcome.
 
 If the approach itself is uncertain, spend a little up front: a quick prototype, or two sketches compared side by side, is cheaper than a wrong plan carried out well.
 

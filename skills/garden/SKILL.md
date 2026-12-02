@@ -33,14 +33,14 @@ Look for what would mislead or slow the next agent. Not everything every visit; 
 
 ## A visit
 
-1. **Look.** Survey the chosen plots. S-tier workers can do the searching (unused exports, duplicate helpers, stale paths in docs) and report back findings with locations. Add anything you notice but will not fix today to `.tstack/GARDEN.md`.
+1. **Look.** Survey the chosen plots. Workers on small models can do the searching (unused exports, duplicate helpers, stale paths in docs) and report back findings with locations. Add anything you notice but will not fix today to `.tstack/GARDEN.md`.
 2. **Pick.** Choose by value: how often agents work in that area, times how badly the weed misleads them. A duplicated helper in a hot path beats a stale comment in a file nobody opens.
 3. **Pull.** On its own branch, separate from feature work. Keep each change easy to review: one weed, or a handful of the same kind.
 4. **Check.** Prove behaviour is unchanged at the project's usual verification level: build, typecheck, lint, the tests that cover it, and a run of the real thing if the area is user-facing.
 5. **Ask.** Add each change to "Waiting for approval" in `.tstack/GARDEN.md`. The lead asks the human to approve them (see the `checkpoint` skill). Land what is approved; move rejected weeds back to the noticed list marked as rejected, so they are not pulled again.
 6. **Log.** One line under Visits for each change that landed: what was pulled, how it was checked, the commit.
 
-A whole visit can be handed to an M-tier worker with this skill as its brief.
+A whole visit can be handed to a worker with this skill as its brief.
 
 ## Agent-readiness survey
 

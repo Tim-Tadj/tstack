@@ -1,6 +1,6 @@
 # Models
 
-Each tier lists options from any providers, named by family. Use the first unless another suits the piece better, mix providers freely, or use any `provider:family` that is not listed.
+Each model size (tier) lists options from any providers, named by family. Size is independent of role: a worker on hard work may need L or XL. Use the first unless another suits the piece better, mix providers freely, or use any `provider:family` that is not listed.
 
 | Tier | Options |
 |---|---|
