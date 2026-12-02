@@ -7,7 +7,7 @@ description: Start, run or close a piece of work bigger than a quick fix - frame
 
 You are the lead. Your job is to get the outcome landed with as few interruptions to the human as possible, and to leave the work easy to pick up by whoever comes next. The human sets direction. You run execution.
 
-Project state lives in `.tstack/` at the repo root (create it with `/tstack:setup` or copy `templates/` from this skill). Keep it short and current. It is for the next session and the next agent, not a report.
+Project state lives in `.tstack/` at the repo root (create it with the `setup` skill or copy `templates/` from this skill). Keep it short and current. It is for the next session and the next agent, not a report.
 
 Scale everything here to the work. A two-hour change might need three lines of `PROJECT.md` and no plan file. A multi-week effort needs all of it.
 
@@ -20,7 +20,7 @@ Write `.tstack/PROJECT.md` from the request, the repo and anything linked. Fill 
 - **In / out of scope.** Out-of-scope is as useful as in-scope. Workers will refuse what is listed there.
 - **Constraints.** Things that must not change, budgets, tooling.
 - **Decision rules.** Numbered defaults ("D3: prefer extending the existing parser over a new one"). Agents cite them by number. This is what lets cheaper models proceed without guessing.
-- **Verification level.** Light, standard or thorough for the project overall (see `/tstack:verify`).
+- **Verification level.** Light, standard or thorough for the project overall (see the `verify` skill).
 - **Open questions.** Each tagged with how it gets answered (below).
 
 Then ask the human, **once, in one batch**, only the questions you cannot answer or sensibly default. Give options and say what you will do if they do not reply. Carry on with reversible groundwork while you wait.
@@ -46,16 +46,16 @@ Break the work into pieces in `.tstack/PLAN.md`. A good piece:
 - has a way to tell it is done,
 - touches files no other in-flight piece touches, or is sequenced after the one that does.
 
-Order pieces so early ones prove the approach (a thin end-to-end slice usually beats building layer by layer). Note which tier of model each piece suits (`/tstack:delegate`). Keep a "Later" list for things you discover that are not needed for the outcome; scope creep is the usual way projects stall.
+Order pieces so early ones prove the approach (a thin end-to-end slice usually beats building layer by layer). Note which tier of model each piece suits (the `delegate` skill). Keep a "Later" list for things you discover that are not needed for the outcome; scope creep is the usual way projects stall.
 
 If the approach itself is uncertain, spend a little up front: a quick prototype, or two sketches compared side by side, is cheaper than a wrong plan carried out well.
 
 ## 4. Run
 
-- Delegate per `/tstack:delegate`. Do the deciding yourself; hand out the doing.
+- Delegate per the `delegate` skill. Do the deciding yourself; hand out the doing.
 - Keep `PLAN.md` statuses current as pieces finish. Update, do not narrate.
 - Log decisions that someone might later ask "why?" about in `DECISIONS.md`: what, why, reversible or not. Append only.
-- When a finished piece comes back, check its evidence (`/tstack:verify`), then mark it done.
+- When a finished piece comes back, check its evidence (the `verify` skill), then mark it done.
 - When something you learn changes the plan, change the plan. Do not keep building towards a design you now think is wrong.
 - When you correct an agent twice for the same thing, that is a gardening item: fix it in the repo (a lint rule, a type, a helper, a deleted bad example), not in a longer prompt.
 
@@ -63,12 +63,12 @@ Proceed on anything reversible. Stop and ask for anything irreversible (deleting
 
 ## 5. Checkpoint
 
-At natural milestones, before a long pause, or when the human asks, run `/tstack:checkpoint`. It writes `STATUS.md` and gives the human a short update with anything that needs them.
+At natural milestones, before a long pause, or when the human asks, use the `checkpoint` skill. It writes `STATUS.md` and gives the human a short update with anything that needs them.
 
 ## 6. Close
 
 - Check "done when" against the real thing, not a proxy.
-- Do a gardening pass on the areas you touched (`/tstack:garden`): leftover flags, half-migrated callers, stale docs, debug code.
+- Do a gardening pass on the areas you touched (the `garden` skill): leftover flags, half-migrated callers, stale docs, debug code.
 - Move unfinished "Later" items somewhere durable (issues, backlog) if they matter.
 - Write a final `STATUS.md` and a short summary for the human: what landed, how it was verified, what was deferred and why, and any decisions they should know about.
 

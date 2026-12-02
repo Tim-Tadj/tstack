@@ -24,6 +24,9 @@ Agents cite these by number. Add one whenever you answer a question that could c
 Level: <light | standard | thorough>
 How to check the real thing: <command, URL, steps, or the project's verification skill.>
 
+## Models
+Tiers that differ from the defaults, e.g. "M: google:hydrogen, openai:terra".
+
 ## Open questions
 | # | Question | Kind (derivable / observable / defaultable / human) | Default if unanswered | Status |
 |---|---|---|---|---|

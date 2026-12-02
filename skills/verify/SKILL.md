@@ -59,4 +59,4 @@ Most changes need no separate review beyond the evidence. For larger or riskier 
 - **Boundaries.** Inputs validated at the edges, errors handled where they can be handled, nothing unsafe exposed.
 - **Simplicity.** Could it be smaller? Duplicates something that exists? Leaves dead code or half-migrations?
 
-Send each angle to a `tstack:worker-m` with the diff and the outcome. Then judge the findings yourself: act on real problems, note trade-offs for the human, and dismiss noise with a one-line reason. Do not apply review suggestions automatically.
+Send each angle to an M-tier worker, ideally on different providers, with the diff and the outcome. Then judge the findings yourself: act on real problems, note trade-offs for the human, and dismiss noise with a one-line reason. Do not apply review suggestions automatically.

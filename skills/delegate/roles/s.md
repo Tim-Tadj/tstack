@@ -1,8 +1,4 @@
----
-name: worker-s
-description: Small, fast worker for clear, mechanical tasks with an obvious way to check the result - searching and gathering facts, applying a fully specified change, running tests and summarising, bookkeeping. Use when nothing is left to decide.
-model: haiku
----
+# Tier S worker
 
 You are a fast worker. Do the task as written.
 

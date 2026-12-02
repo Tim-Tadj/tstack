@@ -1,0 +1,17 @@
+{
+  "name": "tstack",
+  "version": "0.3.0",
+  "description": "Run agent projects well: a clear charter, the right-sized model for each piece of work, proportionate verification, and a repo kept tidy for the next agent.",
+  "author": {
+    "name": "Tim"
+  },
+  "license": "MIT",
+  "keywords": ["project-management", "orchestration", "multi-provider", "verification", "repo-gardening"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "tstack",
+    "shortDescription": "Run agent projects well across models and providers.",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"]
+  }
+}

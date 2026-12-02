@@ -1,60 +1,36 @@
-# Models across providers
+# Models
 
-Each tier lists model options from any providers. The first is used when only the tier is named; any other option, or any `provider:family` at all, can be named instead.
+Each tier lists options from any providers, named by family. Use the first unless another suits the piece better, mix providers freely, or use any `provider:family` that is not listed.
 
-| Tier | Default options |
+| Tier | Options |
 |---|---|
 | S | anthropic:haiku, openai:luna, google:flash-lite, meta:ember |
 | M | anthropic:sonnet, openai:terra, google:hydrogen, meta:spark |
 | L | anthropic:opus, openai:sol, google:neon, meta:wonder |
 | XL | anthropic:fable, openai:astra, google:neon, meta:wonder |
 
-A family resolves to the newest model in it from the provider's own model list (`catalog.match` in the config). Anthropic families are Claude Code aliases and resolve natively. A value with a version number is used as an exact model ID.
+A project can replace any tier's options under "Models" in `.tstack/PROJECT.md`.
 
-## Setting it
+## From family to model
 
-Defaults are in `models.default.json` in this skill. A project's `.tstack/models.json` replaces whichever tiers it lists:
+A family means the newest model in it. Get the current ID from whatever lists models: the harness, the provider's CLI, or the provider's `/models` endpoint. Take the highest version whose name matches the family exactly, skipping preview, TTS, mini and other variants. A full ID with a version pins that model.
 
-```json
-{
-  "tiers": {
-    "M": ["google:flash", "openai:terra"],
-    "L": ["anthropic:opus", "google:neon"]
-  }
-}
-```
-
-To add a provider, add it under `providers` with a route and a `catalog.match` pattern. Any OpenAI-compatible endpoint (OpenRouter, a local Ollama server) works with the `api` route.
-
-## Targets
-
-| You write | Means |
+| Provider | ID shape |
 |---|---|
-| `M` | Tier M's first option |
-| `openai:M` | Tier M's OpenAI option |
-| `google:flash` | That family on Google |
-| `openai:gpt-6.1-sol` | That exact model |
+| Anthropic | `claude-<family>-<version>` (most harnesses also accept the bare family) |
+| OpenAI | `gpt-<version>-<family>` |
+| Google | `gemini-<version>-<family>` |
+| Meta | `muse-<family>-<version>` |
 
-`node scripts/tiers.mjs resolve <target>` shows the provider, model and how to run it. `show` prints the tier table.
+## Running a model the harness cannot
 
-## Routes
+Use the harness's own agents for any model it can run. For one it cannot, hand the piece to that provider's coding agent, headless, in its own checkout, with the role card and hand-off as the prompt. Then check the result yourself.
 
-| Route | How | Use for | Watch for |
+| Provider | Headless coding agent | OpenAI-compatible API | Key |
 |---|---|---|---|
-| **native** | A tstack agent spawned with the tier's alias | Anthropic tiers | - |
-| **cli** | The provider's coding agent, headless, in the working directory: `codex exec` (OpenAI), `gemini -p` (Google) | Agentic work on another provider's model: editing code, running tests | Needs the CLI installed and signed in. The default Codex arguments allow edits inside the working directory. The default Gemini arguments use `-y`, which approves every tool action, so give it its own worktree |
-| **api** | One request to an OpenAI-compatible chat endpoint (`run --route api`) | Reviews of a diff, second opinions, consults, summaries, drafting | No tools or file access; put everything it needs in the brief |
-| **gateway** | The whole Claude Code session through an LLM gateway. `tiers.mjs litellm` writes a LiteLLM config and the `ANTHROPIC_DEFAULT_*_MODEL` settings that point each alias at its tier | Running native agents on other providers | Not supported by Anthropic; tool use quality varies by model |
+| Anthropic | `claude -p --model <model>` | - | `ANTHROPIC_API_KEY` |
+| OpenAI | `codex exec -m <model> --sandbox workspace-write -` (prompt on stdin) | `https://api.openai.com/v1` | `OPENAI_API_KEY` |
+| Google | `gemini -m <model> -p "<prompt>"` (needs approval to edit unattended) | `https://generativelanguage.googleapis.com/v1beta/openai` | `GEMINI_API_KEY` |
+| Meta | Muse Code (`muse exec`) | `https://api.meta.ai/v1` | `MODEL_API_KEY` |
 
-`tstack:external` wraps the cli and api routes and reports like any other worker.
-
-## Keys and CLIs
-
-| Provider | CLI | Key | API base |
-|---|---|---|---|
-| Anthropic | native | `ANTHROPIC_API_KEY` (gateway only) | - |
-| OpenAI | `codex` | `OPENAI_API_KEY` | `https://api.openai.com/v1` |
-| Google | `gemini` | `GEMINI_API_KEY` | `https://generativelanguage.googleapis.com/v1beta/openai` |
-| Meta | none configured | `MODEL_API_KEY` | `https://api.meta.ai/v1` |
-
-Resolving a family reads the provider's model list, using its key or, where configured, a CLI command that lists models (`codex debug models` for OpenAI). The list is cached for a day in `.tstack/models.cache.json`; pass `--refresh` to re-read it. `tiers.mjs check` reports missing CLIs and keys and what each family resolves to.
+Work that needs no tools (a review of a diff, a consult, a second opinion) only needs one API call. Put everything the model needs in the prompt, since it cannot read the repo.
