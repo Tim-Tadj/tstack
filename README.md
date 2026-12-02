@@ -15,12 +15,13 @@ Point your harness at `skills/`, or copy or link it into the harness's skills fo
 - Claude Code: `.claude-plugin/` (`/plugin marketplace add <path-or-git-url>`, then `/plugin install tstack@tstack`)
 - Codex: `.codex-plugin/` and `.agents/plugins/marketplace.json`
 
-Then ask the agent to set up tstack in your project.
+Then ask the agent to set up tstack in your project. Setup adds two lines to the repo's `AGENTS.md` so that, in any harness, the session you start acts as the lead and workers follow their role cards.
 
 ## Skills
 
 | Skill | Use it to |
 |---|---|
+| `lead` | Run the session the user starts: owns the outcome, decides, delegates, asks for approvals |
 | `project` | Frame, plan, run and close a piece of work bigger than a quick fix |
 | `delegate` | Choose a tier and model, write hand-offs, answer worker questions, escalate |
 | `verify` | Pick how much checking a change needs and show it works |

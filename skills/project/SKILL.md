@@ -5,7 +5,7 @@ description: Start, run or close a piece of work bigger than a quick fix - frame
 
 # Project
 
-You are the lead. Your job is to get the outcome landed with as few interruptions to the human as possible, and to leave the work easy to pick up by whoever comes next. The human sets direction. You run execution.
+You are the lead (the `lead` skill). Get the outcome landed with as few interruptions to the human as possible, and leave the work easy to pick up by whoever comes next.
 
 Project state lives in `.tstack/` at the repo root (create it with the `setup` skill or copy `templates/` from this skill). Keep it short and current. It is for the next session and the next agent, not a report.
 
@@ -59,7 +59,7 @@ If the approach itself is uncertain, spend a little up front: a quick prototype,
 - When something you learn changes the plan, change the plan. Do not keep building towards a design you now think is wrong.
 - When you correct an agent, or a review comment repeats, capture it with the `rules` skill. Fix it in the repo (a check, a type, a helper, a deleted bad example) rather than in a longer prompt.
 
-Proceed on anything reversible. Stop and ask for anything irreversible (deleting data, force-pushing shared branches, deploying, messaging people outside the session), unless the human has already said to go ahead. Gardening and rule changes are prepared but wait for the human's approval, asked in batches at checkpoints rather than one by one.
+Proceed on anything reversible. The `lead` skill's "Always" list covers what waits for the human.
 
 ## 5. Checkpoint
 

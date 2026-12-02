@@ -15,7 +15,7 @@ The tier belongs to the piece of work, not to the skill or the project.
 |---|---|---|
 | S | Clear, mechanical work with an obvious way to check it: searching and gathering, applying a specified change across files, running tests and summarising, status and bookkeeping | `roles/s.md` |
 | M | Building against a design that is already decided, writing tests, focused reviews, quick prototypes to settle a question | `roles/m.md` |
-| L | Framing, planning, designing interfaces, writing hand-offs, answering workers' questions, judging results | `roles/l.md` |
+| L | Framing, planning, designing interfaces, writing hand-offs, answering workers' questions, judging results. The session the user starts is the lead (the `lead` skill); `roles/l.md` is for leading one track under it | `roles/l.md` |
 | XL | When L is stuck, keeps failing on the same assumption, or faces a hard-to-reverse design call. Returns a decision or a sketch, not bulk code | `roles/xl.md` |
 
 Give each worker its tier's role card along with the hand-off.
