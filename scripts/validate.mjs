@@ -52,7 +52,7 @@ for (const dir of readdirSync(join(root, "skills"))) {
   }
 }
 
-const models = new Set(["haiku", "sonnet", "opus", "fable", "inherit"]);
+const aliases = new Set(["haiku", "sonnet", "opus", "fable", "inherit"]);
 for (const name of readdirSync(join(root, "agents"))) {
   if (!name.endsWith(".md")) continue;
   const where = `agents/${name}`;
@@ -63,8 +63,28 @@ for (const name of readdirSync(join(root, "agents"))) {
   }
   if (fm.name !== name.replace(/\.md$/, "")) fail(where, `name "${fm.name}" should match file name`);
   if (!fm.description) fail(where, "missing description");
-  if (fm.model && !models.has(fm.model) && !fm.model.startsWith("claude-"))
+  if (fm.model && !aliases.has(fm.model) && !fm.model.startsWith("claude-"))
     fail(where, `model "${fm.model}" is not an alias or a claude- model ID`);
+}
+
+const modelsPath = "skills/delegate/models.default.json";
+const models = readJson(modelsPath);
+if (models) {
+  const routes = new Set(["native", "cli", "api"]);
+  for (const [name, provider] of Object.entries(models.providers ?? {})) {
+    if (!routes.has(provider.route)) fail(modelsPath, `provider ${name}: route must be native, cli or api`);
+    if (provider.route === "cli" && (!provider.cli?.command || !Array.isArray(provider.cli?.args)))
+      fail(modelsPath, `provider ${name}: cli route needs cli.command and cli.args`);
+    if (provider.route === "api" && (!provider.api?.baseUrl || !provider.api?.keyEnv))
+      fail(modelsPath, `provider ${name}: api route needs api.baseUrl and api.keyEnv`);
+  }
+  for (const [tier, value] of Object.entries(models.tiers ?? {})) {
+    for (const ref of Array.isArray(value) ? value : [value]) {
+      const [provider, name] = String(ref).split(/:(.*)/s);
+      if (!name) fail(modelsPath, `tier ${tier}: "${ref}" should be provider:family or provider:model-id`);
+      else if (!models.providers?.[provider]) fail(modelsPath, `tier ${tier}: unknown provider "${provider}"`);
+    }
+  }
 }
 
 // House style: no long dashes in shipped text.

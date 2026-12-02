@@ -24,9 +24,6 @@ Agents cite these by number. Add one whenever you answer a question that could c
 Level: <light | standard | thorough>
 How to check the real thing: <command, URL, steps, or the project's verification skill.>
 
-## Models (optional)
-Override the default tier models for this project if needed, e.g. "S: sonnet".
-
 ## Open questions
 | # | Question | Kind (derivable / observable / defaultable / human) | Default if unanswered | Status |
 |---|---|---|---|---|

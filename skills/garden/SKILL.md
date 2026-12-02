@@ -5,7 +5,7 @@ description: Tend the repo so the next agent copies good patterns instead of bad
 
 # Garden
 
-Agents learn the codebase by copying it. Whatever is already there, good or bad, is what they reproduce: a hack left in one place becomes the pattern in ten. Gardening keeps the repo a good example to copy. It is small, steady and boring on purpose. A visit pulls a few weeds and leaves; it does not redesign the garden.
+Keep the repo a good example to copy: agents reproduce whatever patterns are already there, so a hack left in one place becomes the pattern in ten. A visit pulls a few weeds and leaves; it does not redesign the garden.
 
 Gardening never changes behaviour. If a fix would, it is a project item, not a weed.
 

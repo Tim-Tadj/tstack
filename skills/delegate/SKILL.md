@@ -5,20 +5,20 @@ description: Hand work to subagents on the right-sized model - small models for 
 
 # Delegate
 
-Spend most of the tokens on smaller models, and spend the larger models' tokens on the decisions that stop the smaller ones going wrong. A small model with a clear brief and decided design is fast and cheap. A small model left to make design calls is the expensive path, because you pay again to find and fix what it guessed.
+Put the volume on smaller models and the decisions on larger ones. Make the design calls before work reaches a small model, so it executes rather than guesses.
 
 ## Tiers
 
 The tier belongs to the piece of work, not to the skill or the project. These are defaults; use judgment.
 
-| Tier | Agent | Default model | Suits |
-|---|---|---|---|
-| S | `tstack:worker-s` | haiku | Clear, mechanical work with an obvious way to check it: searching and gathering, applying a specified change across files, running tests and summarising, status and bookkeeping |
-| M | `tstack:worker-m` | sonnet | Building against a design that is already decided, writing tests, focused reviews, quick prototypes to settle a question |
-| L | `tstack:lead` (or you, as the main session) | opus | Framing, planning, designing interfaces, writing hand-offs, answering workers' questions, judging results |
-| XL | `tstack:consult` | fable | When L is stuck, keeps failing on the same assumption, or faces a hard-to-reverse design call. Returns a decision or a sketch, not bulk code |
+| Tier | Suits | Native agent |
+|---|---|---|
+| S | Clear, mechanical work with an obvious way to check it: searching and gathering, applying a specified change across files, running tests and summarising, status and bookkeeping | `tstack:worker-s` |
+| M | Building against a design that is already decided, writing tests, focused reviews, quick prototypes to settle a question | `tstack:worker-m` |
+| L | Framing, planning, designing interfaces, writing hand-offs, answering workers' questions, judging results | `tstack:lead` (or you, as the main session) |
+| XL | When L is stuck, keeps failing on the same assumption, or faces a hard-to-reverse design call. Returns a decision or a sketch, not bulk code | `tstack:consult` |
 
-To change a model for one piece, pass `model` on the spawn (aliases only). To change a tier for the whole project, note it under "Models" in `PROJECT.md` and pass it on each spawn.
+Each tier lists model options from any providers (Anthropic, OpenAI, Google, Meta, or any you add). Mix them however suits the work: any option in a tier, or any `provider:family` outside the list. See them with `node scripts/tiers.mjs show` from this skill's folder. Anthropic models run as native subagents. Other providers' models run through `tstack:external`: give it the target (`openai:M`, `google:flash`), the hand-off, the working directory, and the full path to `scripts/tiers.mjs` in this skill's folder. Routes and keys: `references/models.md`.
 
 Picking a tier is a question of how much deciding the piece still needs:
 
@@ -65,5 +65,6 @@ Read workers' reports and evidence, not their transcripts. Write your own summar
 
 ## Notes
 
-- `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` makes Claude Code ignore per-agent models, which flattens the tiers. `/tstack:setup` checks for it.
+- `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` makes Claude Code ignore per-agent models, which flattens the native tiers. `/tstack:setup` checks for it.
+- A review or consult from a different provider's model is a cheap way to get an independent view. Use `tstack:external` with the api route and the diff in the brief.
 - A family alias such as `opus` can resolve to the parent's own version. Use a full model ID in an agent file if you need to pin one.

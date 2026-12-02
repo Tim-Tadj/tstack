@@ -5,7 +5,7 @@ description: Short working defaults for building software with agents - shape, p
 
 # Principles
 
-Defaults, not rules. Each one has exceptions; when you break one, know why. Distilled from Lauren Tan's pstack and her talk on keeping agent-written codebases healthy.
+Defaults, not rules. When you break one, know why.
 
 ## Shape
 

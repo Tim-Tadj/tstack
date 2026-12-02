@@ -5,7 +5,7 @@ description: Decide how much testing and checking a change actually needs, then 
 
 # Verify
 
-The aim is confidence that the change works, at a cost that fits the change. Tests are one way to get there. They are worth writing when they will keep catching real problems, and a drag when they only restate the code.
+Get confidence that the change works, at a cost that fits the change. Write tests where they will keep catching real problems; skip ones that only restate the code.
 
 ## Pick a level
 
