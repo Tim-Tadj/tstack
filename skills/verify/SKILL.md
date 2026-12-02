@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Decide how much testing and checking a change actually needs, then show it works with evidence from the real thing. Covers picking a verification level, which tests are worth writing (and which to delete), and when a multi-angle review pays. Use before calling work done, when deciding whether to write tests, or when asked to review a change.
+description: Decide how much testing and checking a change actually needs, then show it works with evidence from the real thing. Covers picking a verification level, which tests are worth writing (and which to delete), and when a multi-angle review pays. Use before calling work done, when deciding whether to write tests, or when deciding what review a change needs.
 ---
 
 # Verify
@@ -49,7 +49,7 @@ One check that drives the real feature end to end is often worth more than many 
 
 "Should work" and "tests pass" are not the same as "works". When reporting a piece done, include what was run and what came back. Label anything you did not directly observe as inferred. If something could not be checked (no environment, no access), say so plainly rather than implying it was.
 
-If the project has no easy way for an agent to run and observe the app, that is worth fixing once (a script, a CLI, a short "how to run and check" section). It pays back on every later change. Note it as a gardening item.
+If the project has no easy way for an agent to run and observe the app, that is worth fixing once (a script, a CLI, a short "how to run and check" section). Note it as a gardening item.
 
 ## Review
 
@@ -59,4 +59,4 @@ Most changes need no separate review beyond the evidence. For larger or riskier 
 - **Boundaries.** Inputs validated at the edges, errors handled where they can be handled, nothing unsafe exposed.
 - **Simplicity.** Could it be smaller? Duplicates something that exists? Leaves dead code or half-migrations?
 
-Send each angle to an M-tier worker, ideally on different providers, with the diff and the outcome. Then judge the findings yourself: act on real problems, note trade-offs for the human, and dismiss noise with a one-line reason. Do not apply review suggestions automatically.
+Send each angle to an M-tier worker with the diff and the outcome, on different providers where the project allows. A reviewer given an angle reviews only from that angle. Then judge the findings yourself: act on real problems, note trade-offs for the human, and dismiss noise with a one-line reason. Do not apply review suggestions automatically.

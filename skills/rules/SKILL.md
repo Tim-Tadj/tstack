@@ -26,9 +26,9 @@ Use the strongest home that fits:
 | Design it away: an API, a type, a single helper | The mistake can be made impossible |
 | A check (lint, type, test) whose message says what to do instead | A tool can catch it |
 | A canonical example in the code | It is a pattern to copy |
-| The nearest folder's `AGENTS.md`, or a skill for a procedure | Needs judgment, applies to one area |
-| The root `AGENTS.md` | Needs judgment, applies repo-wide |
-| A decision rule in `.tstack/PROJECT.md` | Only matters for the current project |
+| The nearest folder's `AGENTS.md`, or a skill for a procedure | Needs judgement, applies to one area |
+| The root `AGENTS.md` | Needs judgement, applies repo-wide |
+| A decision rule in `.tstack/PROJECT.md` | Only matters for the current project. The lead adds these as it goes, without approval |
 
 In the same change, fix the existing occurrences and remove any written rule the new home makes redundant.
 
@@ -37,11 +37,10 @@ In the same change, fix the existing occurrences and remove any written rule the
 - One imperative line saying what to do, scoped to where it applies.
 - Name the check that enforces it, if there is one.
 - No history or dates; version control has them.
-- `AGENTS.md` is the source. Files other harnesses read point to it or import it instead of copying it.
 
 ## Approval
 
-Rule changes wait for the human. Prepare each one in its own commit on a branch, with existing occurrences fixed and the checks passing, and add it to "Waiting for approval" in `.tstack/RULES.md`. The lead asks for approval (see the `checkpoint` skill). Land what is approved, mark what is rejected as dropped so it is not proposed again, and leave anything unanswered waiting.
+Changes to repo rules (`AGENTS.md` files, checks, skills, the shared pack) wait for the human. Prepare each one in its own commit on a branch, with existing occurrences fixed and the checks passing, and add it to "Waiting for approval" in `.tstack/RULES.md`. The lead asks for approval (see the `checkpoint` skill). Land what is approved, mark what is rejected as dropped so it is not proposed again, and leave anything unanswered waiting.
 
 ## Prune
 
@@ -55,8 +54,8 @@ On gardening visits, at project close, and whenever a rule file stops reading qu
 
 ## Shared standards
 
-Rules that hold across repos live in a shared standards pack: a repo of skills, plus shared check configs where the toolchain supports them, installed alongside tstack. Each repo's root `AGENTS.md` names the pack in its first line; the repo's own rules add to it, and the nearer rule wins within that repo.
+Rules that hold across repos live in a shared standards pack: a repo of skills, plus shared check configs where the toolchain supports them, installed alongside tstack. Each repo's root `AGENTS.md` starts with "Read the <pack> standards before working"; the repo's own rules add to it, and the nearer rule wins within that repo.
 
-- Promote a repo rule to the pack when it holds in a second repo or a human calls it a team standard, then remove the local copy.
+- Promote a repo rule to the pack when a human calls it a team standard, then remove the local copy.
 - When a local rule contradicts the pack, either fix the pack, or keep the local rule and mark it as an exception for this repo.
-- The pack keeps its own `RULES.md`, and its changes wait for approval the same way.
+- Proposed pack changes go in this repo's `RULES.md` "Waiting for approval", with the pack branch, and are approved the same way.

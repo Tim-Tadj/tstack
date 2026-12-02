@@ -17,15 +17,16 @@ Out:
 - <Must not change / budgets / tooling / deadlines.>
 
 ## Decision rules
-Agents cite these by number. Add one whenever you answer a question that could come up again.
+Add one whenever you answer a question that could come up again.
 - D1. <When X, prefer Y, because Z.>
 
 ## Verification
 Level: <light | standard | thorough>
-How to check the real thing: <command, URL, steps, or the project's verification skill.>
+How to check the real thing: <command, URL or steps.>
 
 ## Models
-Tiers that differ from the defaults, e.g. "M: google:hydrogen, openai:terra".
+Providers allowed to receive this repo's code: <e.g. anthropic, openai>
+Tiers that differ from the defaults: <e.g. "M: google:hydrogen, openai:terra">
 
 ## Open questions
 | # | Question | Kind (derivable / observable / defaultable / human) | Default if unanswered | Status |
@@ -33,3 +34,5 @@ Tiers that differ from the defaults, e.g. "M: google:hydrogen, openai:terra".
 
 ## Needs you
 <Only human-kind questions and irreversible actions. Options, the default, and what is waiting on it.>
+
+Approved ahead: <anything the human has said can go ahead without asking, e.g. "gardening in src/ui">

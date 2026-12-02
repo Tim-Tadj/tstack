@@ -19,7 +19,7 @@ Write `.tstack/PROJECT.md` from the request, the repo and anything linked. Fill 
 - **Done when.** Something you can check on the real thing, ideally countable.
 - **In / out of scope.** Out-of-scope is as useful as in-scope. Workers will refuse what is listed there.
 - **Constraints.** Things that must not change, budgets, tooling.
-- **Decision rules.** Numbered defaults ("D3: prefer extending the existing parser over a new one"). Agents cite them by number. This is what lets cheaper models proceed without guessing.
+- **Decision rules.** Numbered defaults ("D3. Prefer extending the existing parser over a new one."). Hand-offs quote the ones that apply.
 - **Verification level.** Light, standard or thorough for the project overall (see the `verify` skill).
 - **Open questions.** Each tagged with how it gets answered (below).
 
@@ -46,7 +46,7 @@ Break the work into pieces in `.tstack/PLAN.md`. A good piece:
 - has a way to tell it is done,
 - touches files no other in-flight piece touches, or is sequenced after the one that does.
 
-Order pieces so early ones prove the approach (a thin end-to-end slice usually beats building layer by layer). Note which tier of model each piece suits (the `delegate` skill). Keep a "Later" list for things you discover that are not needed for the outcome; scope creep is the usual way projects stall.
+Order pieces so early ones prove the approach (a thin end-to-end slice usually beats building layer by layer). Note which tier of model each piece suits (the `delegate` skill). Keep a "Later" list for things you discover that are not needed for the outcome.
 
 If the approach itself is uncertain, spend a little up front: a quick prototype, or two sketches compared side by side, is cheaper than a wrong plan carried out well.
 
@@ -57,7 +57,7 @@ If the approach itself is uncertain, spend a little up front: a quick prototype,
 - Log decisions that someone might later ask "why?" about in `DECISIONS.md`: what, why, reversible or not. Append only.
 - When a finished piece comes back, check its evidence (the `verify` skill), then mark it done.
 - When something you learn changes the plan, change the plan. Do not keep building towards a design you now think is wrong.
-- When you correct an agent, or a review comment repeats, capture it with the `rules` skill. Fix it in the repo (a check, a type, a helper, a deleted bad example) rather than in a longer prompt.
+- When you correct an agent, or a review comment repeats, capture it with the `rules` skill.
 
 Proceed on anything reversible. The `lead` skill's "Always" list covers what waits for the human.
 
@@ -72,6 +72,7 @@ At natural milestones, before a long pause, or when the human asks, use the `che
 - Promote or drop each decision rule with the `rules` skill.
 - Move unfinished "Later" items somewhere durable (issues, backlog) if they matter.
 - Write a final `STATUS.md` and a short summary for the human: what landed, how it was verified, what was deferred and why, and any decisions they should know about.
+- Clear the project-specific parts of `PROJECT.md` and `PLAN.md` for the next project; keep "Models".
 
 ## Templates
 

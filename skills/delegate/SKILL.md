@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: Hand work to other agents on the right-sized model - small models for well-defined bulk work, larger ones for judgment, the largest only when stuck. Covers choosing a tier and model, writing the hand-off, answering worker questions, and when to escalate. Use when splitting work across agents, choosing a model for a piece of work, or delegated work comes back stuck.
+description: Hand work to other agents on the right-sized model - small models for well-defined bulk work, larger ones for judgement, the largest only when stuck. Covers choosing a tier and model, writing the hand-off, answering worker questions, and when to escalate. Use when splitting work across agents, choosing a model for a piece of work, or delegated work comes back stuck.
 ---
 
 # Delegate
@@ -13,12 +13,12 @@ The tier belongs to the piece of work, not to the skill or the project.
 
 | Tier | Suits | Role card |
 |---|---|---|
-| S | Clear, mechanical work with an obvious way to check it: searching and gathering, applying a specified change across files, running tests and summarising, status and bookkeeping | `roles/s.md` |
+| S | Clear, mechanical work with an obvious way to check it: searching and gathering, applying a specified change across files, running tests and summarising | `roles/s.md` |
 | M | Building against a design that is already decided, writing tests, focused reviews, quick prototypes to settle a question | `roles/m.md` |
 | L | Framing, planning, designing interfaces, writing hand-offs, answering workers' questions, judging results. The session the user starts is the lead (the `lead` skill); `roles/l.md` is for leading one track under it | `roles/l.md` |
 | XL | When L is stuck, keeps failing on the same assumption, or faces a hard-to-reverse design call. Returns a decision or a sketch, not bulk code | `roles/xl.md` |
 
-Give each worker its tier's role card along with the hand-off.
+Give each worker its tier's role card along with the hand-off. A lead can start other leads; see the `lead` skill.
 
 Picking a tier is a question of how much deciding the piece still needs:
 
@@ -37,9 +37,9 @@ A worker cannot see this conversation. Give it what a capable stranger would nee
 
 - **Goal.** One sentence.
 - **Where.** Files or areas it may change, and anything it must not touch.
-- **Context.** Pointers to files, the design or interfaces to build against, an existing example to copy, results from earlier pieces it depends on.
-- **Rules.** Which decision rules (D1, D4...) apply.
-- **Done.** How to tell it worked, and the command or steps to show it.
+- **Read.** The files to read first: `AGENTS.md`, the design or interfaces to build against, an example to copy, and anything from earlier pieces it depends on. Quote the decision rules that apply.
+- **Done.** How to tell it worked, the verification level (light, standard or thorough), and the command or steps to show it.
+- **Branch.** Where to commit. Workers never merge or push shared branches.
 
 A short piece gets a short hand-off. Do not pad.
 
@@ -66,4 +66,4 @@ Run pieces in parallel when they are independent and touch different files or br
 
 Read workers' reports and evidence, not their transcripts. Write your own summary for the human; do not forward theirs.
 
-A review or consult from a different provider's model gives a more independent view than one from the same family.
+A review or consult from a different provider's model gives a more independent view than one from the same family, where the project allows that provider.

@@ -1,11 +1,11 @@
 ---
 name: garden
-description: Tend the repo so the next agent copies good patterns instead of bad ones - pull dead code, finish half-done migrations, turn repeated corrections into checks, keep agent instructions short and true, and fix drifted docs. Small, behaviour-preserving visits. Use for "garden", "tidy the repo", "clean up after this project", "why do agents keep doing X", or a periodic maintenance pass.
+description: Tend the repo so the next agent copies good patterns instead of bad ones - pull dead code, finish half-done migrations, turn repeated corrections into checks, keep agent instructions short and true, and fix drifted docs. Small, behaviour-preserving visits. Use for "garden", "tidy the repo", "clean up after this project", or a periodic maintenance pass.
 ---
 
 # Garden
 
-Keep the repo a good example to copy: agents reproduce whatever patterns are already there, so a hack left in one place becomes the pattern in ten. A visit pulls a few weeds and leaves; it does not redesign the garden.
+Keep the repo a good example to copy: agents reproduce whatever patterns are already there. A visit pulls a few weeds and leaves; it does not redesign the garden.
 
 Gardening never changes behaviour. If a fix would, it is a project item, not a weed.
 
@@ -13,7 +13,7 @@ Gardening never changes behaviour. If a fix would, it is a project item, not a w
 
 - At the end of a project, over the areas it touched.
 - When you have corrected an agent for the same thing twice.
-- Before starting work in an area that is messy (clear the bed before planting).
+- Before starting work in an area that is messy.
 - On a schedule, if the human wants one. Offer to set up a recurring task; do not assume.
 - When an agent got confused and the cause was the repo, not the agent.
 
@@ -23,7 +23,7 @@ Look for what would mislead or slow the next agent. Not everything every visit; 
 
 1. **Dead and duplicate code.** Unused exports, files, flags, branches that can never run. Two helpers doing the same job: keep one, move callers, delete the other.
 2. **Half-finished migrations.** Old and new ways of doing the same thing side by side. Agents will pick whichever they find first. Move the remaining callers, then delete the old way.
-3. **Repeated corrections.** Anything you or the human keep telling agents. Promote it to its strongest home with the `rules` skill, and fix the existing occurrences, because a new rule does not remove the old weeds.
+3. **Repeated corrections.** Anything you or the human keep telling agents. Hand it to the `rules` skill; rule changes wait in `RULES.md`, not here.
 4. **Agent instructions** (`AGENTS.md` and anything that points to it, skills). Prune them with the `rules` skill. Shorter and true beats complete.
 5. **Docs that drifted.** Commands that no longer run, paths that moved, setup steps that are wrong. Leave decision records, changelogs and other append-only history alone.
 6. **Tests that cost more than they catch.** Flaky, implementation-mirroring or duplicated tests: fix or delete. A bug that came back twice with no test: add one.

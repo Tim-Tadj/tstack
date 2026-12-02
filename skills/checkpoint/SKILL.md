@@ -1,6 +1,6 @@
 ---
 name: checkpoint
-description: Write where a project stands so the human can catch up in a minute and any session or agent can pick it up cold. Use for "status", "where are we", "checkpoint", "I'm stepping away", "pause this", or "pick up where we left off".
+description: Write where a project stands so the human can catch up in a minute and any session or agent can pick it up cold. Use for "project status", "where are we", "checkpoint", "I'm stepping away", "pause this", or "pick up where we left off".
 ---
 
 # Checkpoint
@@ -10,10 +10,10 @@ Two uses: telling the human where things are, and making sure the work survives 
 ## Writing a checkpoint
 
 1. Bring `.tstack/PLAN.md` up to date first, so the status is derived from it rather than from memory.
-2. Write `.tstack/STATUS.md` (template in the `project` skill): where we are against "done when", what changed since the last checkpoint, what is next, anything that needs the human, risks, and exactly how to resume. Overwrite it; history lives in git and `DECISIONS.md`.
-3. Make sure anything in flight is recoverable: work committed and pushed to its branch, each running agent's branch and purpose noted under "To resume".
+2. Write `.tstack/STATUS.md` (template in the `project` skill): where we are against "done when", what changed since the last checkpoint, what is next, anything that needs the human, risks, and exactly how to resume. Overwrite it.
+3. Make sure anything in flight is recoverable: work committed to its branch, each running agent's branch and purpose noted under "To resume".
 4. Give the human a short update: one line on progress, then only what needs them, each with options and your default. If nothing needs them, say so.
-5. If gardening or rule changes are waiting for approval (`GARDEN.md`, `RULES.md`), ask for them in the same update as one batch: for each, what changes, what it fixes, how it was checked. Let the human approve or reject each, or all at once. Then land the approved ones.
+5. If gardening or rule changes are waiting for approval (`GARDEN.md`, `RULES.md`), ask for them in the same update as one batch: for each, what changes, what it fixes, how it was checked. Let the human approve or reject each, or all at once. Before landing an approved change, bring its branch up to date and re-run its checks. Delete rejected branches. Unanswered items keep waiting.
 
 ## Resuming
 
