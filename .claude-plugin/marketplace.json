@@ -7,7 +7,7 @@
     {
       "name": "tstack",
       "description": "Run agent projects well: a clear charter, the right-sized model for each piece of work, proportionate verification, and a repo kept tidy for the next agent.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source": "./",
       "category": "development"
     }

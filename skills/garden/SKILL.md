@@ -23,8 +23,8 @@ Look for what would mislead or slow the next agent. Not everything every visit; 
 
 1. **Dead and duplicate code.** Unused exports, files, flags, branches that can never run. Two helpers doing the same job: keep one, move callers, delete the other.
 2. **Half-finished migrations.** Old and new ways of doing the same thing side by side. Agents will pick whichever they find first. Move the remaining callers, then delete the old way.
-3. **Repeated corrections.** Anything you or the human keep telling agents. Turn it into the strongest check that fits: a type that makes the mistake impossible, a lint rule whose message says what to do instead, a single helper everyone calls, a test. Then fix the existing occurrences, because a new rule does not remove the old weeds. Then delete the instruction it replaces.
-4. **Agent instructions** (`CLAUDE.md`, `AGENTS.md`, skills, rules). Remove lines that are stale, contradict the code, or are now enforced by a check. Keep what only judgment can apply. Shorter and true beats complete.
+3. **Repeated corrections.** Anything you or the human keep telling agents. Promote it to its strongest home with the `rules` skill, and fix the existing occurrences, because a new rule does not remove the old weeds.
+4. **Agent instructions** (`AGENTS.md` and anything that points to it, skills). Prune them with the `rules` skill. Shorter and true beats complete.
 5. **Docs that drifted.** Commands that no longer run, paths that moved, setup steps that are wrong. Leave decision records, changelogs and other append-only history alone.
 6. **Tests that cost more than they catch.** Flaky, implementation-mirroring or duplicated tests: fix or delete. A bug that came back twice with no test: add one.
 7. **Noise.** Comments that narrate what the code says, commented-out code, leftover debug output, stale TODOs nobody owns.

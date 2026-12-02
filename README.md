@@ -6,6 +6,7 @@ Skills for running agent projects well, in any harness that reads Agent Skills (
 - **Right-sized models, any provider.** Small models do the volume, larger models make the decisions that stop small ones guessing, the largest is called only when stuck.
 - **Proportionate verification.** Light, standard or thorough, chosen per project and per change. Tests where they keep paying, not everywhere.
 - **Repo gardening.** Small, behaviour-preserving visits that keep the codebase a good example for the next agent to copy.
+- **Rules that stay lean.** Corrections become checks where possible, written rules stay few and scoped, and team standards are shared across repos.
 
 ## Install
 
@@ -24,6 +25,7 @@ Then ask the agent to set up tstack in your project.
 | `delegate` | Choose a tier and model, write hand-offs, answer worker questions, escalate |
 | `verify` | Pick how much checking a change needs and show it works |
 | `garden` | Tidy the repo for agents, or survey how agent-ready it is |
+| `rules` | Capture, place and prune repo rules and shared team standards |
 | `checkpoint` | Write status for the human, pause, or resume |
 | `setup` | Create `.tstack/` in a repo and choose models |
 | `principles` | Short working defaults for shape, proof, flow and communication |
@@ -50,3 +52,4 @@ The `setup` skill creates `.tstack/` in your repo:
 | `DECISIONS.md` | Append-only log of decisions worth explaining later |
 | `STATUS.md` | The latest checkpoint and how to resume |
 | `GARDEN.md` | Weeds noticed and gardening visits |
+| `RULES.md` | Rule candidates, and rule changes waiting for your review |

@@ -57,7 +57,7 @@ If the approach itself is uncertain, spend a little up front: a quick prototype,
 - Log decisions that someone might later ask "why?" about in `DECISIONS.md`: what, why, reversible or not. Append only.
 - When a finished piece comes back, check its evidence (the `verify` skill), then mark it done.
 - When something you learn changes the plan, change the plan. Do not keep building towards a design you now think is wrong.
-- When you correct an agent twice for the same thing, that is a gardening item: fix it in the repo (a lint rule, a type, a helper, a deleted bad example), not in a longer prompt.
+- When you correct an agent, or a review comment repeats, capture it with the `rules` skill. Fix it in the repo (a check, a type, a helper, a deleted bad example) rather than in a longer prompt.
 
 Proceed on anything reversible. Stop and ask for anything irreversible (deleting data, force-pushing shared branches, deploying, messaging people outside the session), unless the human has already said to go ahead.
 
@@ -69,9 +69,10 @@ At natural milestones, before a long pause, or when the human asks, use the `che
 
 - Check "done when" against the real thing, not a proxy.
 - Do a gardening pass on the areas you touched (the `garden` skill): leftover flags, half-migrated callers, stale docs, debug code.
+- Promote or drop each decision rule with the `rules` skill.
 - Move unfinished "Later" items somewhere durable (issues, backlog) if they matter.
 - Write a final `STATUS.md` and a short summary for the human: what landed, how it was verified, what was deferred and why, and any decisions they should know about.
 
 ## Templates
 
-`templates/PROJECT.md`, `templates/PLAN.md`, `templates/DECISIONS.md`, `templates/STATUS.md`, `templates/GARDEN.md`. Use the parts that earn their place.
+`templates/PROJECT.md`, `templates/PLAN.md`, `templates/DECISIONS.md`, `templates/STATUS.md`, `templates/GARDEN.md`, `templates/RULES.md`. Use the parts that earn their place.
