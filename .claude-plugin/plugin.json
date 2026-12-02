@@ -1,0 +1,9 @@
+{
+  "name": "tstack",
+  "version": "0.1.0",
+  "description": "Run agent projects well: a clear charter, the right-sized model for each piece of work, proportionate verification, and a repo kept tidy for the next agent. Learnings from pstack, without the ceremony.",
+  "author": {
+    "name": "Tim"
+  },
+  "keywords": ["project-management", "orchestration", "subagents", "verification", "repo-gardening"]
+}

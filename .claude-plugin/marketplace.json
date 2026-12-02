@@ -1,0 +1,15 @@
+{
+  "name": "tstack",
+  "owner": {
+    "name": "Tim"
+  },
+  "plugins": [
+    {
+      "name": "tstack",
+      "description": "Run agent projects well: a clear charter, the right-sized model for each piece of work, proportionate verification, and a repo kept tidy for the next agent.",
+      "version": "0.1.0",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}

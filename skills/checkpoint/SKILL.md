@@ -1,0 +1,22 @@
+---
+name: checkpoint
+description: Write where a project stands so the human can catch up in a minute and any session or agent can pick it up cold. Use for "status", "where are we", "checkpoint", "I'm stepping away", "pause this", or "pick up where we left off".
+---
+
+# Checkpoint
+
+Two uses: telling the human where things are, and making sure the work survives a pause.
+
+## Writing a checkpoint
+
+1. Bring `.tstack/PLAN.md` up to date first, so the status is derived from it rather than from memory.
+2. Write `.tstack/STATUS.md` (template in the `project` skill): where we are against "done when", what changed since the last checkpoint, what is next, anything that needs the human, risks, and exactly how to resume. Overwrite it; history lives in git and `DECISIONS.md`.
+3. Make sure anything in flight is recoverable: work committed and pushed to its branch, each running agent's branch and purpose noted under "To resume".
+4. Give the human a short update: one line on progress, then only what needs them, each with options and your default. If nothing needs them, say so.
+
+## Resuming
+
+1. Read `.tstack/STATUS.md`, `PROJECT.md` and `PLAN.md`. Skim `DECISIONS.md` for anything recent.
+2. Check reality against the notes: branches, open PRs, whether in-flight work actually landed. Trust what you can see over what was written.
+3. If they disagree, update the notes before carrying on.
+4. Carry on from "Next". Do not re-ask the human questions already answered in `PROJECT.md` or `DECISIONS.md`.
