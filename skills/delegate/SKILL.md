@@ -24,8 +24,8 @@ Picking a tier is a question of how much deciding the piece still needs:
 
 - Nothing left to decide and an obvious check: **S**.
 - Decisions are local and covered by the project's decision rules: **M**.
-- Open decisions that affect other pieces, cross-cutting risk, or no precedent in the repo: **L**. Your first move is usually to make those decisions and split it, so the pieces drop to M or S. Build directly only the part that will not split.
-- If writing the hand-off would take longer than doing it, just do it.
+- Open decisions that affect other pieces, cross-cutting risk, or no precedent in the repo: **L**. Make those decisions and split it, so the pieces drop to M or S. A part that will not split goes to an L worker of its own.
+- Only work that is really quick stays with the lead.
 
 ## Models
 
