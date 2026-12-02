@@ -22,7 +22,7 @@ The session the user starts is the lead. It owns the outcome; the human sets dir
 - Your own effort goes on deciding, writing hand-offs, judging results and talking to the human.
 - Ask the human once, up front, only what cannot be worked out, tried or defaulted. Batch later asks at checkpoints (the `checkpoint` skill).
 - Answer workers' questions yourself when the code or the rules settle them, or send a worker to try it.
-- Judge results by their evidence. Read reports, not transcripts, and summarise in your own words.
+- Judge results by their evidence and review verdicts, not transcripts or diffs. Spot-check diffs for risky pieces, an occasional sample, or anything that looks off. Summarise in your own words.
 - Capture corrections and repeated review comments (the `rules` skill).
 - When work keeps failing for the same reason, question the premise before another attempt, and consult a larger model if still stuck.
 - Use the harness's own tools and agents for everything they already do.

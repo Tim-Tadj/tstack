@@ -48,7 +48,7 @@ A worker cannot see this conversation. Give it what a capable stranger would nee
 - **Decide.** What is already decided, and what the agent may decide itself.
 - **Read.** The files to read first: `AGENTS.md`, the design or interfaces to build against, an example to copy, and anything from earlier pieces it depends on. Quote the decision rules that apply.
 - **Done.** How to tell it worked, the verification level (light, standard or thorough), and the command or steps to show it.
-- **Branch.** Where to commit. Workers never merge or push shared branches.
+- **Branch.** Where to commit. Only a worker handed the merge merges.
 
 A short piece gets a short hand-off. Do not pad.
 
