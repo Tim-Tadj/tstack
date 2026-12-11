@@ -7,7 +7,7 @@ description: Set up tstack in a repo - create the .tstack/ project folder, choos
 
 Work out sensible defaults first, then ask the human everything in one batch, showing the proposed `AGENTS.md` lines. Their reply is the approval.
 
-1. **Project folder.** Create `.tstack/` at the repo root with copies of the `project` skill's templates. Skip any that already exist. Ask whether `.tstack/` is committed (shared with the team and other machines) or ignored (personal notes). Default: committed.
+1. **Project folder.** Create `.tstack/` at the repo root with copies of the `project` skill's templates. Skip any that already exist, and `STATUS.md` (the `checkpoint` skill writes it). Ask whether `.tstack/` is committed (shared with the team and other machines) or ignored (personal notes). Default: committed. If ignored, add `.tstack/` to `.gitignore`.
 
 2. **Models.** Show the tier options from the `delegate` skill's `references/models.md`. Ask which providers may receive this repo's code, and whether any tier should use different options. Record both under "Models" in `.tstack/PROJECT.md`.
 
