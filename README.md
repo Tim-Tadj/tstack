@@ -29,7 +29,7 @@ Then ask the agent to set up tstack in your project. Setup adds two lines to the
 | `rules` | Capture, place and prune repo rules and shared team standards |
 | `checkpoint` | Write status for the human, pause, or resume |
 | `setup` | Create `.tstack/` in a repo and choose models |
-| `principles` | Short working defaults for shape, proof, flow and communication |
+| `principles` | Short working defaults for shape, proof and communication |
 
 ## Model sizes and roles
 
