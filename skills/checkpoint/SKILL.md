@@ -19,5 +19,6 @@ Two uses: telling the human where things are, and making sure the work survives 
 
 1. Read `.tstack/STATUS.md`, `PROJECT.md` and `PLAN.md`. Skim `DECISIONS.md` for anything recent.
 2. Check reality against the notes: branches, open PRs, whether in-flight work actually landed. Trust what you can see over what was written.
-3. If they disagree, update the notes before carrying on.
-4. Carry on from "Next". Do not re-ask the human questions already answered in `PROJECT.md` or `DECISIONS.md`.
+3. On a machine or harness this project has not used before, check that the skills `AGENTS.md` names are there and the merge gate runs (the `verify` skill).
+4. If the notes disagree with what you see, update them before carrying on.
+5. Carry on from "Next". Do not re-ask the human questions already answered in `PROJECT.md` or `DECISIONS.md`.

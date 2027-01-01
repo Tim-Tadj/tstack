@@ -11,5 +11,8 @@ Pulled and checked, not yet landed.
 | Change | Where | Fixes | Checked by | Branch / commit |
 |---|---|---|---|---|
 
+## Scorecard
+<date: lines added and removed, comment lines, copied blocks, oversized files, old ways still to go>
+
 ## Visits
 - <date>: <what was pulled, how it was checked, commit>

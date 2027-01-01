@@ -5,6 +5,7 @@ Skills for running agent projects well, in any harness that reads Agent Skills (
 - **Frame once, then let the work run.** A short charter with numbered decision rules, and every human question asked up front in one batch.
 - **Right-sized models, any provider.** Small models do the volume, larger models make the decisions that stop small ones guessing, the largest are kept for the hardest work.
 - **Proportionate verification.** Light, standard or thorough, chosen per project and per change. Tests where they keep paying, not everywhere.
+- **Quality has an owner.** A merge gate for what can be counted, a review that judges the code as well as whether it works, and a sign-off before more is built on an area.
 - **Repo gardening.** Small, behaviour-preserving visits that keep the codebase a good example for the next agent to copy.
 - **Rules that stay lean.** Corrections become checks where possible, written rules stay few and scoped, and team standards are shared across repos.
 

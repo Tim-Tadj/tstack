@@ -55,7 +55,8 @@ If the approach itself is uncertain, spend a little up front: a quick prototype,
 - Delegate per the `delegate` skill. Do the deciding yourself; hand out the doing.
 - Keep `PLAN.md` statuses current as pieces finish. Update, do not narrate.
 - Log decisions that someone might later ask "why?" about in `DECISIONS.md`: what, why, reversible or not. Append only.
-- When a finished piece comes back, it goes through review and merge (the `verify` skill). Mark it done once merged.
+- When a finished piece comes back, it goes through review and merge (the `verify` skill). Mark it done once merged and what it replaces is gone, or named in the change that removes it.
+- In an area being redesigned, order the work: the new design, then tidying and sign-off (the `garden` skill), then fixes on top.
 - When something you learn changes the plan, change the plan. Do not keep building towards a design you now think is wrong.
 - When you correct an agent, or a review comment repeats, capture it with the `rules` skill.
 

@@ -47,6 +47,7 @@ A worker cannot see this conversation. Give it what a capable stranger would nee
 - **Where.** Files or areas it may change, and anything it must not touch.
 - **Decide.** What is already decided, and what the agent may decide itself.
 - **Read.** The files to read first: `AGENTS.md`, the design or interfaces to build against, an example to copy, and anything from earlier pieces it depends on. Quote the decision rules that apply.
+- **Reuse and remove.** What the repo already has for this job, and the old code that goes with the change. If you do not know, say so: the worker searches first and reports what it found.
 - **Done.** How to tell it worked, the verification level (light, standard or thorough), and the command or steps to show it.
 - **Branch.** Where to commit. Only a worker handed the merge merges.
 

@@ -30,6 +30,8 @@ Use the strongest home that fits:
 | The root `AGENTS.md` | Needs judgement, applies repo-wide |
 | A decision rule in `.tstack/PROJECT.md` | Only matters for the current project. The lead adds these as it goes, without approval |
 
+A check counts only if it runs wherever work is merged. When work moves to another machine, system or harness, run the gate there first.
+
 In the same change, fix the existing occurrences and remove any written rule the new home makes redundant.
 
 ## Writing a rule

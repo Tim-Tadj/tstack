@@ -18,6 +18,8 @@ Work out sensible defaults first, then ask the human everything in one batch, sh
    Project state is in `.tstack/`; read `.tstack/STATUS.md` if it exists before starting.
    ```
 
-4. **First look (optional).** Offer a quick agent-readiness survey (the `garden` skill) if the repo is new to you.
+4. **Merge gate.** Find the command that checks a change before it merges, run it here, and note it in `PROJECT.md` under "Verification". If there is none, propose one (the `verify` skill).
+
+5. **First look (optional).** Offer a quick agent-readiness survey (the `garden` skill) if the repo is new to you.
 
 Tell the human what was created and what was left alone.

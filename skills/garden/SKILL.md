@@ -42,6 +42,16 @@ Look for what would mislead or slow the next agent. Not everything every visit; 
 
 A whole visit can be handed to a worker with this skill as its brief.
 
+## Area sign-off
+
+After a redesign, or before a run of fixes in an area, tidy it first and then have it signed off: a worker that built none of it reads the whole area, not the diffs, against the quality list in the `verify` skill's review step, and asks whether a newcomer could change it correctly without a guide.
+
+It returns signed off, or the weeds that stand in the way with their locations. Fixes in the area normally wait for the sign-off; the lead decides what cannot.
+
+## Scorecard
+
+Reviews see one change at a time; duplication and growth show only across the repo. On a schedule, or at checkpoints while much is landing, measure the main branch and compare with last time: product and test lines added and removed, comment lines, copied blocks, oversized files, and old ways still waiting to go. Keep it in `.tstack/GARDEN.md`. A number that keeps getting worse needs a cause and an owner, not a note.
+
 ## Agent-readiness survey
 
 For a repo you are about to work in heavily, or on request, do a survey instead of a visit and report rather than fix:
